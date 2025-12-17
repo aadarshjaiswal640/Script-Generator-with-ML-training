@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Dashboard - ScriptSmith</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ml_dashboard.css') }}">
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>📊 ScriptSmith ML Dashboard</h1>
+                <p class="tagline">Machine Learning Training & Analytics</p>
+            </div>
+            <div class="header-actions">
+                <a href="/" class="nav-link">Back to Chat</a>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <div class="dashboard-grid">
+                <div class="stats-panel">
+                    <h2>Dataset Overview</h2>
+                    <div class="stats-grid" id="statsGrid">
+                        <div class="stat-card">
+                            <div class="stat-icon">🎬</div>
+                            <div class="stat-value" id="totalMovies">-</div>
+                            <div class="stat-label">Total Movies</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⭐</div>
+                            <div class="stat-value" id="avgRating">-</div>
+                            <div class="stat-label">Avg Rating</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📁</div>
+                            <div class="stat-value" id="totalGenres">-</div>
+                            <div class="stat-label">Genres</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">💰</div>
+                            <div class="stat-value" id="avgBudget">-</div>
+                            <div class="stat-label">Avg Budget</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-panel">
+                    <h3>Genre Distribution</h3>
+                    <div id="genreChart" class="chart-container"></div>
+                </div>
+
+                <div class="chart-panel">
+                    <h3>Movies by Year</h3>
+                    <div id="yearChart" class="chart-container"></div>
+                </div>
+
+                <div class="training-panel">
+                    <h2>Model Training</h2>
+                    <div class="training-controls">
+                        <button id="trainBtn" class="train-btn">
+                            <span class="btn-icon">🚀</span>
+                            Start Training
+                        </button>
+                        <div id="trainingStatus" class="training-status"></div>
+                    </div>
+                    
+                    <div id="trainingProgress" class="progress-container" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="progress-text" id="progressText">0%</div>
+                    </div>
+                </div>
+
+                <div class="results-panel" id="resultsPanel" style="display: none;">
+                    <h2>Model Performance</h2>
+                    <div class="model-comparison" id="modelComparison"></div>
+                </div>
+
+                <div class="chart-panel-wide" id="metricsPanel" style="display: none;">
+                    <h3>Training Metrics</h3>
+                    <div id="metricsChart" class="chart-container"></div>
+                </div>
+
+                <div class="chart-panel-wide" id="featurePanel" style="display: none;">
+                    <h3>Feature Importance</h3>
+                    <div id="featureChart" class="chart-container"></div>
+                </div>
+
+                <div class="insights-panel">
+                    <h3>Dataset Insights</h3>
+                    <div id="insightsContent" class="insights-content">
+                        <p class="loading">Loading dataset statistics...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/ml_dashboard.js') }}"></script>
+</body>
+</html>

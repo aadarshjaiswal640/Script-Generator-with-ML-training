@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScriptSmith - AI Movie Script Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>🎬 ScriptSmith</h1>
+                <p class="tagline">AI-Powered Movie Script Generator</p>
+            </div>
+            <div class="header-actions">
+                <a href="/ml-dashboard" class="ml-dashboard-link">
+                    <span class="link-icon">📊</span>
+                    ML Dashboard
+                </a>
+                <button class="new-conversation-btn" id="newConversationBtn">+ New Conversation</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="genreSelect">Genre</label>
+                        <select id="genreSelect" class="select-input">
+                            <option value="general">General</option>
+                            <option value="thriller">Thriller</option>
+                            <option value="comedy">Comedy</option>
+                            <option value="drama">Drama</option>
+                            <option value="action">Action</option>
+                            <option value="horror">Horror</option>
+                            <option value="sci-fi">Sci-Fi</option>
+                            <option value="romance">Romance</option>
+                            <option value="fantasy">Fantasy</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="featureSelect">Feature Type</label>
+                        <select id="featureSelect" class="select-input">
+                            <option value="dialogue">Dialogue Creation</option>
+                            <option value="scene">Scene Structure</option>
+                            <option value="character">Character Development</option>
+                            <option value="structure">Story Structure</option>
+                            <option value="general">General Assistance</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="examples">
+                    <h3>Example Prompts</h3>
+                    <div class="example-list">
+                        <button class="example-btn" data-prompt="Write a tense confrontation scene between a detective and a suspect in a dimly lit interrogation room.">Detective Interrogation</button>
+                        <button class="example-btn" data-prompt="Create a romantic dialogue between two characters meeting for the first time at a coffee shop.">First Meeting</button>
+                        <button class="example-btn" data-prompt="Develop a character profile for a morally ambiguous antihero who runs an underground information network.">Antihero Character</button>
+                        <button class="example-btn" data-prompt="Write an action scene where the protagonist escapes from a high-security facility during a power outage.">Escape Scene</button>
+                        <button class="example-btn" data-prompt="Create dialogue for a comedic misunderstanding between roommates about a missing package.">Comedy Dialogue</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="welcome-message">
+                        <h2>Welcome to ScriptSmith</h2>
+                        <p>I'm your AI scriptwriting assistant, ready to help you create professional movie scripts.</p>
+                        <div class="welcome-features">
+                            <div class="feature-card">
+                                <span class="feature-icon">💬</span>
+                                <h4>Dialogue Creation</h4>
+                                <p>Natural, character-driven conversations</p>
+                            </div>
+                            <div class="feature-card">
+                                <span class="feature-icon">🎭</span>
+                                <h4>Scene Structure</h4>
+                                <p>Professional screenplay formatting</p>
+                            </div>
+                            <div class="feature-card">
+                                <span class="feature-icon">👤</span>
+                                <h4>Character Development</h4>
+                                <p>Complex, multi-dimensional characters</p>
+                            </div>
+                            <div class="feature-card">
+                                <span class="feature-icon">📖</span>
+                                <h4>Story Structure</h4>
+                                <p>Three-act structure and plot points</p>
+                            </div>
+                        </div>
+                        <p class="start-prompt">Ask me anything about your script, or use the example prompts to get started!</p>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <div class="input-wrapper">
+                        <textarea 
+                            id="userInput" 
+                            placeholder="Describe what you want to create (e.g., 'Write a dialogue between two astronauts discovering an alien artifact')..." 
+                            rows="3"
+                        ></textarea>
+                        <button id="sendBtn" class="send-btn">
+                            <span class="send-icon">➤</span>
+                        </button>
+                    </div>
+                    <div class="action-buttons">
+                        <button id="exportBtn" class="action-btn" disabled>
+                            <span>📥</span> Export Script
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
